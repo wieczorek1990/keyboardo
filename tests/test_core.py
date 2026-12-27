@@ -5,7 +5,7 @@ import random
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
 # Allow discovery and direct IDE execution without installing the application.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -14,6 +14,7 @@ from keyboardo.config import load_settings, read_config, save_config
 from keyboardo.exercise import layout_exercise
 from keyboardo.lessons import load_lessons, make_exercise
 from keyboardo.progress import load_progress, save_progress
+from keyboardo.views.window_menu import build_window_menu
 
 
 class TemporaryFilesTestCase(unittest.TestCase):
@@ -72,6 +73,20 @@ class ExerciseLayoutTests(unittest.TestCase):
 
     def test_empty_exercise(self):
         self.assertEqual(layout_exercise("", 10, len), ("", [0], set()))
+
+
+class WindowMenuTests(unittest.TestCase):
+    def test_help_menu_displays_disabled_version_entry(self):
+        root = Mock()
+        menu_bar = Mock()
+        help_menu = Mock()
+        with patch("keyboardo.views.window_menu.tk.Menu", side_effect=[menu_bar, help_menu]) as menu:
+            build_window_menu(Mock(root=root))
+
+        self.assertEqual(menu.call_args_list, [call(root), call(menu_bar, tearoff=False)])
+        help_menu.add_command.assert_called_once_with(label="Version 1.0.0-1", state="disabled")
+        menu_bar.add_cascade.assert_called_once_with(label="Help", menu=help_menu)
+        root.configure.assert_called_once_with(menu=menu_bar)
 
 
 class ConfigTests(TemporaryFilesTestCase):

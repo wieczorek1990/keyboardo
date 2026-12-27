@@ -19,6 +19,7 @@ from keyboardo.widgets import AnimatedButton
 from keyboardo.windowing import center_on_desktop
 from keyboardo.views.header import build_header
 from keyboardo.views.menu import build_menu
+from keyboardo.views.window_menu import build_window_menu
 from keyboardo.views.settings import align_settings_controls, build_settings
 from keyboardo.views.insertion import build_insertion
 from keyboardo.views.practice import build_practice
@@ -41,6 +42,7 @@ class Keyboardo:
         root.minsize(820, 620)
         root.configure(bg=BACKGROUND)
         self.fonts, self.base_font_sizes = configure_theme(root)
+        build_window_menu(self)
         build_header(self)
         build_menu(self)
         build_settings(self, settings)
