@@ -58,17 +58,12 @@ def build_settings(app, settings):
     app.settings_message = tk.Label(app.settings, text="", font=app.fonts["small"], bg=BACKGROUND, fg=EMPHASIS)
     app.settings_message.pack(anchor="w", pady=(20, 0))
 
-    def exit_settings(_event):
-        app.show_menu()
-        return "break"
-
-    def bind_navigation(widget):
-        widget.bind("<BackSpace>", exit_settings)
+    def bind_escape(widget):
         widget.bind("<Escape>", app.escape_navigation)
         for child in widget.winfo_children():
-            bind_navigation(child)
+            bind_escape(child)
 
-    bind_navigation(app.settings)
+    bind_escape(app.settings)
 
 
 def align_settings_controls(app):

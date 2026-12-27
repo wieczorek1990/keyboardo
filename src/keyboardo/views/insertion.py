@@ -27,5 +27,4 @@ def build_insertion(app):
     app.source_text = tk.Text(editor, height=10, wrap="word", font=app.fonts["body"], bg=SURFACE, fg=EMPHASIS, insertbackground=EMPHASIS, relief="flat", padx=16, pady=16, undo=True, yscrollcommand=scrollbar.set)
     app.source_text.pack(side="left", fill="both", expand=True)
     scrollbar.configure(command=app.source_text.yview)
-    app.source_text.bind("<BackSpace>", app.backspace_navigation)
     app.source_text.bind("<Escape>", app.escape_navigation)

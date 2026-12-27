@@ -33,7 +33,6 @@ def show_results(app, elapsed, accuracy, wpm):
 
         AnimatedButton(buttons, text="Next lesson →", command=advance).pack(side="right", padx=(16, 0))
     dialog.bind("<Escape>", lambda event: (dialog.destroy(), "break")[1])
-    dialog.bind("<BackSpace>", lambda event: (dialog.destroy(), "break")[1])
     dialog.protocol("WM_DELETE_WINDOW", dialog.destroy)
     dialog.update_idletasks()
     width, height = dialog.winfo_reqwidth(), dialog.winfo_reqheight()

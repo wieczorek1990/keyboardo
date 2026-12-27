@@ -49,7 +49,6 @@ class Keyboardo:
         root.bind("<Escape>", self.escape_navigation)
         root.bind("<less>", self.switch_lesson_key)
         root.bind("<greater>", self.switch_lesson_key)
-        root.bind("<BackSpace>", lambda event: None if event.widget is self.source_text else self.backspace_navigation(event))
         self.show_menu()
         if settings.get("font") in self.font_selector.cget("values"):
             self.select_font()
@@ -106,13 +105,6 @@ class Keyboardo:
         self.menu.pack_forget()
         self.settings.pack(fill="both", expand=True)
         self.font_selector.focus_set()
-
-    def backspace_navigation(self, event):
-        if event.widget is self.source_text and self.source_text.get("1.0", "end-1c"):
-            return
-        if self.insertion.winfo_ismapped() or self.settings.winfo_ismapped():
-            self.show_menu()
-            return "break"
 
     def select_font_size(self):
         scale = int(self.font_size.get()) / FONT_BODY[1]
