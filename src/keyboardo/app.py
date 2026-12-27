@@ -110,7 +110,7 @@ class Keyboardo:
     def backspace_navigation(self, event):
         if event.widget is self.source_text and self.source_text.get("1.0", "end-1c"):
             return
-        if self.in_course or self.insertion.winfo_ismapped() or self.settings.winfo_ismapped():
+        if self.insertion.winfo_ismapped() or self.settings.winfo_ismapped():
             self.show_menu()
             return "break"
 
@@ -291,8 +291,6 @@ class Keyboardo:
             if self.input_errors:
                 self.input_errors = self.input_errors[:-1]
                 self.render()
-            else:
-                self.show_menu()
             return "break"
         if self.finished:
             return "break"
